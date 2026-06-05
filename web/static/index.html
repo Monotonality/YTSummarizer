@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YTSummarizer</title>
+  <!-- App styles. Kept in a separate file so markup stays clean. -->
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <!-- Page is one centered card. All dynamic behaviour lives in app.js. -->
+  <main class="app">
+    <header class="app__header">
+      <h1 class="app__title">YTSummarizer</h1>
+      <p class="app__subtitle">
+        Summarize any YouTube video with a local LLM &mdash.
+      </p>
+      <!-- Filled in by app.js after calling /api/health. -->
+      <div id="status" class="status status--unknown">
+        <span class="status__dot"></span>
+        <span id="status-text" class="status__text">Checking local model&hellip;</span>
+      </div>
+    </header>
+
+    <!-- The input form. JS intercepts submit and calls the API. -->
+    <form id="form" class="form">
+      <input
+        id="url"
+        class="form__input"
+        type="text"
+        placeholder="Paste a YouTube link (or video ID)…"
+        autocomplete="off"
+        required
+      />
+      <button id="submit" class="form__button" type="submit">Summarize</button>
+    </form>
+
+    <!-- Loading indicator, hidden until a request is in flight. -->
+    <div id="loading" class="loading hidden">
+      <div class="loading__spinner"></div>
+      <span id="loading-text" class="loading__text">Fetching transcript&hellip;</span>
+    </div>
+
+    <!-- Error banner, hidden unless something goes wrong. -->
+    <div id="error" class="error hidden"></div>
+
+    <!-- Result card, hidden until we have a summary. -->
+    <section id="result" class="result hidden">
+      <div class="result__meta" id="result-meta"></div>
+      <article id="summary" class="result__summary"></article>
+    </section>
+  </main>
+
+  <!-- App logic. `defer` so it runs after the DOM is parsed. -->
+  <script src="/static/app.js" defer></script>
+</body>
+</html>

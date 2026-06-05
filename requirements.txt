@@ -1,0 +1,27 @@
+# ---------------------------------------------------------------------------
+# YTSummarizer dependencies
+# ---------------------------------------------------------------------------
+# Pinned to known-good major versions. Install with:
+#     pip install -r requirements.txt
+# ---------------------------------------------------------------------------
+
+# Fetches YouTube transcripts/captions without needing the official Data API
+# or an API key. Used by ytsummarizer/transcript.py.
+youtube-transcript-api==1.2.4
+
+# Keyless LLM access (DEFAULT backend). Aggregates free, no-API-key providers
+# (e.g. PollinationsAI, Yqcloud). Used by ytsummarizer/llm.py:G4FLLM.
+g4f==7.5.8
+
+# Official Ollama Python client for the OPTIONAL local backend. Talks to the
+# local Ollama server over HTTP. Used by ytsummarizer/llm.py:OllamaLLM.
+ollama==0.4.7
+
+# Web framework for the browser UI + JSON API (web/app.py).
+fastapi==0.115.6
+
+# ASGI server that actually runs the FastAPI app.
+uvicorn[standard]==0.34.0
+
+# Lets FastAPI parse incoming form/query data and is used for request models.
+pydantic==2.10.4
